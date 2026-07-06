@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Branches — Fit & Fly Premium Fitness</title>
+  <meta name="description"
+    content="Find your nearest Fit & Fly Premium Fitness branch across Punjab — Mohali, Chandigarh, Ludhiana, Amritsar, and Patiala.">
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+  <!--  HEADER  -->
+  <header id="siteHeader">
+    <div class="wrap">
+      <nav>
+        <a href="index.html" class="brand"><img src="assets/img/logo.png"
+            alt="Fit & Fly Premium Fitness logo">Fit&nbsp;&amp;&nbsp;<span>Fly</span></a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#trainers">Trainers</a></li>
+          <li><a href="index.html#bmi">BMI Calculator</a></li>
+          <li><a href="index.html#diet">Diet Planner</a></li>
+          <li><a href="index.html#gallery">Gallery</a></li>
+          <li><a href="index.html#plans">Plans</a></li>
+          <li><a href="locations.html" style="color:var(--red);">Locations</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="index.html#trial" class="nav-cta" style="display:inline-block;padding:10px 20px;">Free Trial</a>
+          </li>
+        </ul>
+        <button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <!--  PAGE BANNER  -->
+  <section class="page-banner">
+    <div class="slash"></div>
+    <div class="wrap">
+      <p class="eyebrow">Five Branches, One Standard</p>
+      <h1>Our Branches</h1>
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span
+          class="current">Locations</span></div>
+    </div>
+  </section>
+
+  <!--  BRANCH GRID  -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Find Your Floor</p>
+        <h2 class="section-title">Punjab-Wide,<br>Same Standard</h2>
+        <p class="section-sub">Every branch runs on the same equipment standard, the same coaching bar, and the same
+          5AM–11PM hours.</p>
+      </div>
+      <div class="branch-grid reveal" id="branchGrid"></div>
+    </div>
+  </section>
+
+  <!--  FOOTER  -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="index.html" class="brand"><img src="assets/img/logo.png"
+              alt="Fit & Fly logo">Fit&nbsp;&amp;&nbsp;<span>Fly</span></a>
+          <p>Premium strength training across Punjab. Train heavy, eat right, and move like you mean it.</p>
+          <div class="foot-socials">
+            <a href="https://www.instagram.com/fitandflypremiumfitness" target="_blank" rel="noopener"
+              aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html#trainers">Trainers</a></li>
+            <li><a href="index.html#bmi">BMI Calculator</a></li>
+            <li><a href="index.html#diet">Diet Planner</a></li>
+            <li><a href="index.html#gallery">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Membership</h4>
+          <ul>
+            <li><a href="index.html#plans">Plans &amp; Pricing</a></li>
+            <li><a href="index.html#trial">Free Trial</a></li>
+            <li><a href="locations.html">Our Branches</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="tel:+918367400786">+91 83674 00786</a></li>
+            <li><a href="mailto:hello@fitandfly.fit">hello@fitandfly.fit</a></li>
+            <li><a href="https://www.instagram.com/fitandflypremiumfitness" target="_blank"
+                rel="noopener">@fitandflypremiumfitness</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span id="year"></span> Fit &amp; Fly Premium Fitness. All rights reserved.</span>
+        <span>Mohali · Chandigarh · Ludhiana · Amritsar · Patiala</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js"></script>
+  <script>
+    // NOTE: addresses/timings below are placeholders — swap in your real branch details.
+    const branches = [
+      {
+        city: 'Mohali', flagship: true,
+        img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=700&auto=format&fit=crop',
+        address: 'SCO 41, Phase 7, Sector 61, Mohali, Punjab',
+        timing: '5:00 AM – 11:00 PM, All Days',
+        phone: '+91 83674 00786',
+        mapQuery: 'Mohali, Punjab, India'
+      },
+      {
+        city: 'Chandigarh', flagship: false,
+        img: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=700&auto=format&fit=crop',
+        address: 'SCO 12, Sector 22, Chandigarh',
+        timing: '5:00 AM – 11:00 PM, All Days',
+        phone: '+91 83674 00786',
+        mapQuery: 'Chandigarh, India'
+      },
+      {
+        city: 'Ludhiana', flagship: false,
+        img: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=700&auto=format&fit=crop',
+        address: 'Model Town Extension, Ludhiana, Punjab',
+        timing: '5:00 AM – 11:00 PM, All Days',
+        phone: '+91 83674 00786',
+        mapQuery: 'Ludhiana, Punjab, India'
+      },
+      {
+        city: 'Amritsar', flagship: false,
+        img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=700&auto=format&fit=crop',
+        address: 'Ranjit Avenue, Amritsar, Punjab',
+        timing: '5:00 AM – 11:00 PM, All Days',
+        phone: '+91 83674 00786',
+        mapQuery: 'Amritsar, Punjab, India'
+      },
+      {
+        city: 'Patiala', flagship: false,
+        img: 'https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?q=80&w=700&auto=format&fit=crop',
+        address: 'Leela Bhawan, Patiala, Punjab',
+        timing: '5:00 AM – 11:00 PM, All Days',
+        phone: '+91 83674 00786',
+        mapQuery: 'Patiala, Punjab, India'
+      }
+    ];
+
+    document.getElementById('branchGrid').innerHTML = branches.map(b => `
+  <div class="branch-card">
+    <div class="branch-photo">
+      <span class="branch-tag">${b.city}</span>
+      ${b.flagship ? '<span class="branch-flagship">Flagship</span>' : ''}
+      <img src="${b.img}" alt="Fit & Fly Premium Fitness — ${b.city} branch" loading="lazy">
+    </div>
+    <div class="branch-body">
+      <h3>${b.city}</h3>
+      <div class="branch-detail"><i class="fa-solid fa-location-dot"></i><span>${b.address}</span></div>
+      <div class="branch-detail"><i class="fa-solid fa-clock"></i><span>${b.timing}</span></div>
+      <div class="branch-detail"><i class="fa-solid fa-phone"></i><span>${b.phone}</span></div>
+      <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.mapQuery)}" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Get Directions</a>
+    </div>
+  </div>
+`).join('');
+  </script>
+</body>
+
+</html>
