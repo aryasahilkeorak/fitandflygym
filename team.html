@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our Team — Fit & Fly Premium Fitness</title>
+  <title>Our Team - Fit & Fly Premium Fitness</title>
   <meta name="description"
-    content="Meet the leaders and specialist coaches behind Fit & Fly Premium Fitness — MMA, self-defense, dance, and strength training experts.">
+    content="Meet the leaders and specialist coaches behind Fit & Fly Premium Fitness - MMA, self-defense, dance, and strength training experts.">
   <link rel="icon" href="./assets/images/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,16 +26,19 @@
         <a href="index.html" class="brand"><img src="./assets/images/logo.jpg"
             alt="Fit & Fly Premium Fitness logo"><div>Fit & <span>Fly</span></div></a>
         <ul class="nav-links" id="navLinks">
+          <button class="nav-close" id="navClose" type="button" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="team.html" style="color:var(--red);">Team</a></li>
+          <li><a href="index.html#trainers">Trainers</a></li>
           <li><a href="index.html#bmi">BMI Calculator</a></li>
           <li><a href="index.html#diet">Diet Planner</a></li>
+          <li><a href="index.html#workout">Workout Planner</a></li>
           <li><a href="index.html#gallery">Gallery</a></li>
           <li><a href="index.html#plans">Plans</a></li>
           <li><a href="locations.html">Locations</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li><a href="index.html#trial" class="nav-cta" style="display:inline-block;padding:10px 20px;">Free Trial</a>
+          <li><a href="index.html#trial" class="nav-cta">Free Trial</a>
           </li>
         </ul>
         <button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
@@ -62,8 +65,9 @@
         <h2 class="section-title">Who Runs<br>The Floor</h2>
         <p class="section-sub">The two people who set the standard every branch is held to.</p>
       </div>
-      <!-- NOTE: names, photos, and bios below are placeholders — swap in your real leadership details and photos. -->
+      <!-- NOTE: names, photos, and bios below are placeholders - swap in your real leadership details and photos. -->
       <div class="leader-grid reveal" id="leaderGrid"></div>
+      <div class="carousel-dots" id="leaderDots"></div>
     </div>
   </section>
 
@@ -73,16 +77,17 @@
       <div class="section-head reveal">
         <p class="eyebrow">The Coaching Staff</p>
         <h2 class="section-title">Specialist<br>Trainers</h2>
-        <p class="section-sub">Every coach owns one craft — MMA, self-defense, dance, or strength — and teaches it
+        <p class="section-sub">Every coach owns one craft - MMA, self-defense, dance, or strength - and teaches it
           properly.</p>
       </div>
-      <!-- NOTE: names, photos, and bios below are placeholders — swap in your real trainers' details and photos. -->
+      <!-- NOTE: names, photos, and bios below are placeholders - swap in your real trainers' details and photos. -->
       <div class="trainer-grid reveal" id="trainerGridFull"></div>
+      <div class="carousel-dots" id="trainerFullDots"></div>
     </div>
   </section>
 
   <!-- CTA -->
-  <section class="section trial" style="padding:80px 0;">
+  <section class="section trial cta-band">
     <div class="wrap" style="text-align:center;">
       <p class="eyebrow" style="justify-content:center;">Ready When You Are</p>
       <h2 class="section-title">Train With Us</h2>
@@ -115,8 +120,10 @@
           <ul>
             <li><a href="about.html">About Us</a></li>
             <li><a href="team.html">Our Team</a></li>
+            <li><a href="index.html#trainers">Trainers</a></li>
             <li><a href="index.html#bmi">BMI Calculator</a></li>
             <li><a href="index.html#diet">Diet Planner</a></li>
+            <li><a href="index.html#workout">Workout Planner</a></li>
             <li><a href="index.html#gallery">Gallery</a></li>
           </ul>
         </div>
@@ -150,7 +157,7 @@
   <script>
     const IG = 'https://www.instagram.com/fitandflypremiumfitness';
 
-    // NOTE: placeholders — swap in real names, titles, bios, photos, and personal social links.
+    // NOTE: placeholders - swap in real names, titles, bios, photos, and personal social links.
     const leaders = [
       {
         name: 'Gurpreet Singh', role: 'Founder &amp; Head Coach',
@@ -160,7 +167,7 @@
       },
       {
         name: 'Harleen Bhatia', role: 'General Manager',
-        bio: 'Runs day-to-day operations across all five branches — the person to thank for the 5AM–11PM hours.',
+        bio: 'Runs day-to-day operations across all five branches - the person to thank for the 5AM–11PM hours.',
         img: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=700&auto=format&fit=crop',
         ig: IG, fb: '#', yt: '#'
       }
@@ -182,6 +189,7 @@
     </div>
   </div>
 `).join('');
+    initCardCarousel(document.getElementById('leaderGrid'));
 
     const trainers = [
       {
@@ -192,7 +200,7 @@
       },
       {
         name: 'Simran Kaur', role: 'Dance Studio Specialist',
-        bio: 'Leads the dance studio — Bollywood, contemporary, and cardio-dance formats for every fitness level.',
+        bio: 'Leads the dance studio - Bollywood, contemporary, and cardio-dance formats for every fitness level.',
         img: 'https://images.unsplash.com/photo-1548690312-e3b507d8c110?q=80&w=700&auto=format&fit=crop',
         ig: IG, fb: '#', yt: '#'
       },
@@ -226,6 +234,7 @@
     </div>
   </div>
 `).join('');
+    initCardCarousel(document.getElementById('trainerGridFull'));
   </script>
 </body>
 
