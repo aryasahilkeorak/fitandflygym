@@ -359,6 +359,21 @@ nav {
   overflow: hidden;
 }
 
+/* On tablet and up the capped-width copy (see .hero-copy) leaves real space
+   to its right - fade the overlay out that way instead of leaving it flatly
+   dark, so the photo actually reads as the hero image instead of empty space. */
+@media (min-width:1024px) {
+  .hero {
+    background-image:
+      radial-gradient(ellipse at 78% 25%, rgba(226, 16, 42, .22), transparent 55%),
+      linear-gradient(100deg, rgba(10, 10, 10, .96) 0%, rgba(10, 10, 10, .9) 34%, rgba(10, 10, 10, .48) 52%, rgba(10, 10, 10, .18) 74%, rgba(10, 10, 10, .38) 100%),
+      url('https://images.unsplash.com/photo-1649789248266-ef1c7f744f6f?q=80&w=1600&auto=format&fit=crop');
+    background-size: auto, auto, cover;
+    background-position: center, center, center 30%;
+    background-repeat: no-repeat;
+  }
+}
+
 .hero .slash {
   top: 22%;
   right: -30%;
@@ -380,6 +395,10 @@ nav {
   position: relative;
   z-index: 2;
   text-shadow: 0 2px 16px rgba(0, 0, 0, .65);
+}
+
+.hero-copy {
+  max-width: 640px;
 }
 
 .hero h1 {
