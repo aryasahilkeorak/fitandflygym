@@ -92,108 +92,138 @@ document.querySelectorAll('.calc-form select').forEach(buildCustomSelect);
 
 /* ---------- CARD CAROUSELS ---------- */
 /* Turns any card grid (features, trainers, plans, branches, leaders) into an
-   auto-sliding, swipeable carousel - dots + autoplay, no arrow buttons (the
-   gallery above keeps its own arrow-button carousel untouched). Call again
-   after re-rendering a track's innerHTML (e.g. the plans toggle) - it tears
-   down its own previous listeners first, so it's safe to call repeatedly on
-   the same element. */
+   auto-sliding, swipeable carousel - but only on phones (<=760px, matching
+   the CSS breakpoint that switches the grid to a flex track). On tablet and
+   up the cards just sit in a normal static grid, so this stays fully torn
+   down there - no dots, no autoplay, no listeners.
+   Call again after re-rendering a track's innerHTML (e.g. the plans toggle)
+   - it tears down its own previous instance (including the resize watcher)
+   first, so it's safe to call repeatedly on the same element. */
 function initCardCarousel(track, opts) {
   opts = opts || {};
   if (!track) return;
-  if (typeof track._ccDestroy === 'function') track._ccDestroy();
+  if (typeof track._ccDestroyAll === 'function') track._ccDestroyAll();
 
-  const slides = [...track.children];
-  if (!slides.length) return;
+  const mq = window.matchMedia('(max-width:760px)');
+  let active = false;
+  let teardown = null;
 
-  // Dots sit either right after the track itself, or after a `.carousel`
-  // wrapper around it (the gallery's arrow-button layout) - support both.
-  let dotsWrap = null;
-  if (track.nextElementSibling && track.nextElementSibling.classList.contains('carousel-dots')) {
-    dotsWrap = track.nextElementSibling;
-  } else {
-    const wrap = track.parentElement;
-    if (wrap && wrap.nextElementSibling && wrap.nextElementSibling.classList.contains('carousel-dots')) {
-      dotsWrap = wrap.nextElementSibling;
-    }
-  }
-  const wrap = track.parentElement;
-  const prevBtn = wrap ? wrap.querySelector('.car-prev') : null;
-  const nextBtn = wrap ? wrap.querySelector('.car-next') : null;
+  function setup() {
+    if (active) return;
+    active = true;
 
-  if (dotsWrap) {
-    dotsWrap.innerHTML = slides.map((_, i) =>
-      `<button class="car-dot ${i === 0 ? 'active' : ''}" data-i="${i}" aria-label="Go to slide ${i + 1}"></button>`
-    ).join('');
-  }
-  const dots = dotsWrap ? [...dotsWrap.querySelectorAll('.car-dot')] : [];
+    const slides = [...track.children];
+    if (!slides.length) { active = false; return; }
 
-  let current = 0;
-  function setActive(i) {
-    current = i;
-    dots.forEach(d => d.classList.remove('active'));
-    if (dots[i]) dots[i].classList.add('active');
-  }
-  function scrollToSlide(i) {
-    i = (i + slides.length) % slides.length;
-    const slide = slides[i];
-    // Scroll the track's own horizontal axis only - scrollIntoView() can also
-    // drag the whole page's vertical scroll to "reveal" the slide, which turns
-    // into a visible up/down jump once autoplay is firing this every few seconds.
-    const targetLeft = slide.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
-    track.scrollTo({ left: targetLeft, behavior: 'smooth' });
-  }
-
-  const onPrev = () => { pauseAutoplay(); scrollToSlide(current - 1); };
-  const onNext = () => { pauseAutoplay(); scrollToSlide(current + 1); };
-  if (prevBtn) prevBtn.addEventListener('click', onPrev);
-  if (nextBtn) nextBtn.addEventListener('click', onNext);
-  dots.forEach(d => d.addEventListener('click', () => { pauseAutoplay(); scrollToSlide(parseInt(d.dataset.i, 10)); }));
-
-  const ccIo = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        const i = slides.indexOf(e.target);
-        if (i !== -1) setActive(i);
+    // Dots sit either right after the track itself, or after a `.carousel`
+    // wrapper around it (the gallery's arrow-button layout) - support both.
+    let dotsWrap = null;
+    if (track.nextElementSibling && track.nextElementSibling.classList.contains('carousel-dots')) {
+      dotsWrap = track.nextElementSibling;
+    } else {
+      const wrap = track.parentElement;
+      if (wrap && wrap.nextElementSibling && wrap.nextElementSibling.classList.contains('carousel-dots')) {
+        dotsWrap = wrap.nextElementSibling;
       }
-    });
-  }, { root: track, threshold: .6 });
-  slides.forEach(s => ccIo.observe(s));
+    }
+    const wrap = track.parentElement;
+    const prevBtn = wrap ? wrap.querySelector('.car-prev') : null;
+    const nextBtn = wrap ? wrap.querySelector('.car-next') : null;
 
-  const interval = opts.interval || 4200;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let timer = null, resumeTimeout = null;
-  function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  function play() {
-    if (reduceMotion || slides.length < 2) return;
-    stop();
-    timer = setInterval(() => scrollToSlide(current + 1), interval);
+    if (dotsWrap) {
+      dotsWrap.innerHTML = slides.map((_, i) =>
+        `<button class="car-dot ${i === 0 ? 'active' : ''}" data-i="${i}" aria-label="Go to slide ${i + 1}"></button>`
+      ).join('');
+    }
+    const dots = dotsWrap ? [...dotsWrap.querySelectorAll('.car-dot')] : [];
+
+    let current = 0;
+    function setActive(i) {
+      current = i;
+      dots.forEach(d => d.classList.remove('active'));
+      if (dots[i]) dots[i].classList.add('active');
+    }
+    function scrollToSlide(i) {
+      i = (i + slides.length) % slides.length;
+      const slide = slides[i];
+      // Scroll the track's own horizontal axis only - scrollIntoView() can also
+      // drag the whole page's vertical scroll to "reveal" the slide, which turns
+      // into a visible up/down jump once autoplay is firing this every few seconds.
+      const targetLeft = slide.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+      track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    }
+
+    const onPrev = () => { pauseAutoplay(); scrollToSlide(current - 1); };
+    const onNext = () => { pauseAutoplay(); scrollToSlide(current + 1); };
+    if (prevBtn) prevBtn.addEventListener('click', onPrev);
+    if (nextBtn) nextBtn.addEventListener('click', onNext);
+    dots.forEach(d => d.addEventListener('click', () => { pauseAutoplay(); scrollToSlide(parseInt(d.dataset.i, 10)); }));
+
+    const ccIo = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const i = slides.indexOf(e.target);
+          if (i !== -1) setActive(i);
+        }
+      });
+    }, { root: track, threshold: .6 });
+    slides.forEach(s => ccIo.observe(s));
+
+    const interval = opts.interval || 4200;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = null, resumeTimeout = null;
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function play() {
+      if (reduceMotion || slides.length < 2) return;
+      stop();
+      timer = setInterval(() => scrollToSlide(current + 1), interval);
+    }
+    function pauseAutoplay() {
+      stop();
+      clearTimeout(resumeTimeout);
+      resumeTimeout = setTimeout(play, interval * 1.6);
+    }
+
+    function onVisibility() { if (document.hidden) stop(); else play(); }
+
+    track.addEventListener('pointerdown', pauseAutoplay, { passive: true });
+    track.addEventListener('mouseenter', stop);
+    track.addEventListener('mouseleave', play);
+    document.addEventListener('visibilitychange', onVisibility);
+
+    teardown = function () {
+      stop();
+      clearTimeout(resumeTimeout);
+      ccIo.disconnect();
+      if (prevBtn) prevBtn.removeEventListener('click', onPrev);
+      if (nextBtn) nextBtn.removeEventListener('click', onNext);
+      track.removeEventListener('pointerdown', pauseAutoplay);
+      track.removeEventListener('mouseenter', stop);
+      track.removeEventListener('mouseleave', play);
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (dotsWrap) dotsWrap.innerHTML = '';
+      teardown = null;
+      active = false;
+    };
+
+    play();
   }
-  function pauseAutoplay() {
-    stop();
-    clearTimeout(resumeTimeout);
-    resumeTimeout = setTimeout(play, interval * 1.6);
+
+  function tearDown() {
+    if (!active) return;
+    if (typeof teardown === 'function') teardown();
+    active = false;
   }
 
-  function onVisibility() { if (document.hidden) stop(); else play(); }
+  function sync() { if (mq.matches) setup(); else tearDown(); }
 
-  track.addEventListener('pointerdown', pauseAutoplay, { passive: true });
-  track.addEventListener('mouseenter', stop);
-  track.addEventListener('mouseleave', play);
-  document.addEventListener('visibilitychange', onVisibility);
+  mq.addEventListener('change', sync);
+  sync();
 
-  track._ccDestroy = function () {
-    stop();
-    clearTimeout(resumeTimeout);
-    ccIo.disconnect();
-    if (prevBtn) prevBtn.removeEventListener('click', onPrev);
-    if (nextBtn) nextBtn.removeEventListener('click', onNext);
-    track.removeEventListener('pointerdown', pauseAutoplay);
-    track.removeEventListener('mouseenter', stop);
-    track.removeEventListener('mouseleave', play);
-    document.removeEventListener('visibilitychange', onVisibility);
+  track._ccDestroyAll = function () {
+    tearDown();
+    mq.removeEventListener('change', sync);
   };
-
-  play();
 }
 
 // Static card grids (no JS rendering involved) can init immediately.
